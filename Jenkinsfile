@@ -10,6 +10,10 @@ pipeline {
                 sh 'ls -la'
             }
         }
-
+        stage('Build Application') {
+            steps {
+                sh 'mvn clean package'
+            }
+        }
     }
 }
