@@ -38,6 +38,18 @@ pipeline {
                 '''
             }
         }
+        stage('Push Image') {
+            steps {
+                sh 'docker push karthi0605/springboot-demo:v1'
+            }
+        }
+
+        stage('Deploy to K8s') {
+            steps {
+                sh 'kubectl apply -f k8s/deployment.yaml'
+                sh 'kubectl apply -f k8s/service.yaml'
+            }
+        }
 
     }
 }

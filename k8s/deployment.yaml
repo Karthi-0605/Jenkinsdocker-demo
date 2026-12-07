@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: springboot-demo
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: springboot-demo
+
+  template:
+    metadata:
+      labels:
+        app: springboot-demo
+
+    spec:
+      tolerations:
+      - key: "node-role.kubernetes.io/control-plane"
+        operator: "Exists"
+        effect: "NoSchedule"
+        
+      containers:
+      - name: springboot-demo
+        image: karthi0605/springboot-demo:v1
+        ports:
+        - containerPort: 8080
