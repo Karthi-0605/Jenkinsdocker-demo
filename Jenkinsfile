@@ -1,4 +1,5 @@
 pipeline {
+
     agent any
 
     tools {
@@ -16,6 +17,12 @@ pipeline {
         stage('Check JAR') {
             steps {
                 sh 'ls -la target'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t springboot-demo .'
             }
         }
 
