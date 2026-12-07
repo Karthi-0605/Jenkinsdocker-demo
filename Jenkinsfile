@@ -7,16 +7,15 @@ pipeline {
 
     stages {
 
-        stage('Verify Repository') {
+        stage('Build Application') {
             steps {
-                sh 'ls -la'
+                sh 'mvn clean package'
             }
         }
 
-        stage('Build Application') {
+        stage('Check JAR') {
             steps {
-                sh 'mvn --version'
-                sh 'mvn clean package'
+                sh 'ls -la target'
             }
         }
 
