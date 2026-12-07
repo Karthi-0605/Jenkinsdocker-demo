@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    tools {
+        maven 'Maven3'
+    }
+
     stages {
 
         stage('Verify Repository') {
@@ -11,6 +15,7 @@ pipeline {
 
         stage('Build Application') {
             steps {
+                sh 'mvn --version'
                 sh 'mvn clean package'
             }
         }
