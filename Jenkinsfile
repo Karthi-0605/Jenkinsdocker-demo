@@ -40,6 +40,7 @@ pipeline {
         }
         stage('Push Image') {
             steps {
+                sh 'docker tag springboot-demo:latest karthi0605/springboot-demo:v1'
                 sh 'docker push karthi0605/springboot-demo:v1'
             }
         }
