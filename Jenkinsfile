@@ -20,9 +20,12 @@ pipeline {
             }
         }
 
-        stage('Docker Build') {
+       stage('Docker Build') {
             steps {
-                sh 'docker build -t springboot-demo .'
+                sh '''
+                export DOCKER_BUILDKIT=0
+                docker build -t springboot-demo .
+                '''
             }
         }
 
